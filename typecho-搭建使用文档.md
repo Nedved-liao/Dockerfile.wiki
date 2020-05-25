@@ -102,7 +102,15 @@ docker-compose version 1.25.5, build 1110ad01
 - nginx和typecho通信过sock,使用顶级卷(V3后volumes_from已经取消使用)共享
 - 默认使用front,back两张网卡,使前端和数据库分离
 
-需注意和修改部分列出
+初始化配置文件
+
+```bash
+mkdir -p nginx/{certs,conf.d,www}
+cp conf/nginx.conf nginx/
+cp conf/nginx-site-ssl.conf /nginx/conf.d/
+#上传解压ssl证书到certs/下面
+```
+docker-compose.yaml需注意和修改部分列出
 
 ```yaml
 services:
@@ -155,7 +163,7 @@ services:
 
 
 按照//说明修改
-conf/nginx-site-ssl.conf
+nginx/conf.d/nginx-site-ssl.conf
 
 ```bash
 server {
